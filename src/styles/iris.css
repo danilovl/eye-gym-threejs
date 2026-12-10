@@ -1,0 +1,39 @@
+/* iris / accommodation page */
+.ir {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) 320px; gap: 14px;
+  padding: 14px 18px; min-height: 0;
+}
+.ir-view { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; min-height: 0; }
+.ir-view h3 { position: absolute; top: 12px; left: 16px; font-size: 14px; color: var(--mute); font-weight: 500; pointer-events: none; }
+.ir-view canvas { display: block; width: 100%; height: 100%; }
+.ir-view .ir-ov { position: absolute; inset: 0; pointer-events: none; }
+.ir-view h3 { z-index: 1; }
+#cv3d { cursor: grab; touch-action: none; }
+#cv3d:active { cursor: grabbing; }
+/* view modes: one view alone gets the whole width */
+.ir[data-view="3d"] .vsec, .ir[data-view="sec"] .v3d { display: none; }
+.ir[data-view="3d"], .ir[data-view="sec"] { grid-template-columns: minmax(0, 1fr) 320px; }
+#viewSeg button { flex: 1; }
+.ir-ctl { display: flex; flex-direction: column; gap: 14px; overflow: hidden auto; }
+.ir-ctl > * { flex-shrink: 0; }   /* the column scrolls instead of squashing its children */
+.ir-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; color: var(--ink2); }
+.ir-row b { font-weight: 600; color: var(--ink); }
+.ir-row input { grid-column: 1 / -1; width: 100%; accent-color: var(--red); }
+.ir-ends { grid-column: 1 / -1; display: flex; justify-content: space-between; color: var(--mute); font-size: 13px; }
+.ir-ends i { font-style: normal; }
+.ir-tg { display: flex; flex-wrap: wrap; gap: 8px; }
+.ir-tg .tg[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
+.ir-read { display: grid; gap: 8px; }
+.ir-m { display: grid; grid-template-columns: 1fr auto; gap: 3px 8px; font-size: 14px; }
+.ir-m span:last-of-type { color: var(--mute); }
+.ir-m .bar { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.ir-m .bar i { display: block; height: 100%; border-radius: 3px; }
+.ir-mini h4 { margin: 0 0 6px; font-size: 13px; font-weight: 500; color: var(--mute); }
+.ir-mini canvas { display: block; width: 100%; height: 118px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+#cvSide { cursor: default; }
+.ir-text { margin: 0; color: var(--ink2); font-size: 14px; line-height: 1.55; }
+
+@media (max-width: 1150px) {
+  .ir { grid-template-columns: 1fr; }
+  .ir-view { height: 60vw; min-height: 280px; }
+}

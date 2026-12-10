@@ -1,0 +1,62 @@
+.av { position: relative; height: 400px; flex: none; background: #0b0d10; }
+.av canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.avtop { position: absolute; top: 10px; left: 14px; right: 60px; pointer-events: none; }
+.avtop h3 { font-size: 16px; }
+.avtop span { font-size: 12px; color: var(--mute); }
+.avtop .seg { pointer-events: auto; display: inline-flex; margin-top: 8px; background: #14171bcc; }
+.seg.sm button { min-height: 30px; padding: 0 10px; font-size: 13px; }
+.expand { position: absolute; top: 10px; right: 10px; width: 38px; height: 38px; }
+.expand svg { fill: none; }
+.views { position: absolute; top: 100px; left: 12px; display: flex; flex-direction: column; gap: 4px; }
+.views button { background: #14171bcc; border: 1px solid var(--line); border-radius: 8px; font-size: 12px; padding: 5px 8px; color: var(--mute); }
+.views button:hover { color: var(--ink); }
+.avbot { position: absolute; left: 12px; right: 12px; bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px; color: var(--mute); }
+.avbot label { display: flex; align-items: center; gap: 8px; }
+.avbot input { width: 110px; accent-color: var(--red); }
+
+/* expanded anatomy view fills the work area */
+body.anat-big .av { position: fixed; inset: 0; z-index: 40; height: auto; }
+body.anat-big .avtop h3 { font-size: 22px; }
+
+.labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.lb { position: absolute; left: 0; top: 0; font-size: 11px; line-height: 1.2; white-space: nowrap; padding: 2px 6px; border-radius: 6px; background: #0b0d10c0; color: var(--ink); border: 1px solid #ffffff1a; pointer-events: auto; cursor: pointer; }
+.lb.st { color: #cbbf9f; border-color: transparent; background: #0b0d1080; pointer-events: none; }
+.lb.sel { border-color: var(--red); color: #fff; }
+body.anat-big .lb { font-size: 13px; }
+
+.legend { display: flex; gap: 14px; padding: 10px 16px 0; font-size: 12px; color: var(--mute); flex-wrap: wrap; }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.legend .up::before { background: var(--red); }
+.legend .dn::before { background: var(--blue); }
+.legend .nt::before { background: var(--tone); }
+
+.bars { padding: 8px 10px 4px; }
+.bh, .br { display: grid; grid-template-columns: minmax(0, 1.4fr) 1fr 1fr 44px; gap: 8px; align-items: center; }
+.bh { font-size: 11px; color: var(--mute); padding: 0 6px 4px; }
+.bh span:last-child, .bl { text-align: right; }
+.br { width: 100%; background: none; border: 1px solid transparent; border-radius: 8px; padding: 5px 6px; text-align: left; min-height: 40px; }
+.br:hover { background: #ffffff08; }
+.br.static { cursor: default; }
+.br.static:hover { background: none; }
+.br.sel { border-color: var(--red); }
+.bn { font-size: 13px; line-height: 1.2; }
+.bn small { display: block; color: var(--mute); font-size: 11px; }
+.bt { position: relative; height: 8px; border-radius: 4px; background: #ffffff14; }
+.bt::after { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: #ffffff40; }
+.bt i { position: absolute; top: 0; bottom: 0; width: 50%; border-radius: 4px; transform: scaleX(0); }
+.bt i.p { left: 50%; background: var(--red); transform-origin: left; }
+.bt i.n { right: 50%; background: var(--blue); transform-origin: right; }
+.bt.one::after { display: none; }
+.bt.one i.p { left: 0; width: 100%; }
+.bl { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--mute); white-space: nowrap; }
+.sep { height: 1px; background: var(--line); margin: 6px; }
+
+.card { margin: 8px 12px 16px; padding: 14px 16px; background: var(--panel2); border-radius: 12px; border: 1px solid var(--line); }
+.card .tabs { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+.card .tabs button { background: none; border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; font-size: 12px; color: var(--mute); min-height: 30px; }
+.card .tabs button.on { color: var(--ink); border-color: var(--ink); }
+.card h4 { margin: 0 0 6px; font-size: 17px; }
+.card p { margin: 0 0 8px; color: var(--ink2); font-size: 14px; }
+.card dl { margin: 0; display: grid; gap: 6px; font-size: 13.5px; }
+.card dt { color: var(--mute); font-size: 12px; }
+.card dd { margin: 0 0 4px; color: #e6e0d8; }

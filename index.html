@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eye Gym 3D</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- the web font does not block the first render: the page shows in the system font and swaps when it arrives -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<!-- the head model and its texture transcoder download alongside the scripts instead of after them -->
+<link rel="preload" href="./models/facecap.glb" as="fetch" crossorigin fetchpriority="low">
+<link rel="preload" href="./basis/basis_transcoder.js" as="fetch" crossorigin fetchpriority="low">
+<link rel="preload" href="./basis/basis_transcoder.wasm" as="fetch" crossorigin fetchpriority="low">
+<!-- loading screen styles are inline so it shows before the stylesheet and the scripts (src/ui/boot.js drives it) -->
+<style>
+.boot{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:18px;background:#0e1013;color:#9aa0a8;font:14px/1.4 system-ui,sans-serif;transition:opacity .4s}
+.boot.out{opacity:0;pointer-events:none}
+.boot svg{width:72px;color:#f1ebe3;animation:boot-pulse 1.6s ease-in-out infinite}
+.boot div{width:220px;height:3px;border-radius:2px;background:#262b32;overflow:hidden}
+.boot i{display:block;height:100%;width:0;background:#ff5a4e;transition:width .3s;animation:boot-creep 4s cubic-bezier(.2,.7,.3,1) forwards}
+.boot p{margin:0;min-height:1.4em}
+@keyframes boot-creep{to{width:28%}}
+@keyframes boot-pulse{50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.boot svg{animation:none}}
+</style>
+</head>
+<body>
+<div class="boot" id="boot" role="progressbar">
+  <svg viewBox="0 0 40 24" aria-hidden="true"><path d="M2 12C8 3 32 3 38 12C32 21 8 21 2 12Z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="20" cy="12" r="6" fill="#ff5a4e"/><circle cx="20" cy="12" r="2.6" fill="#0e1013"/></svg>
+  <div><i></i></div>
+  <p></p>
+</div>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 40 24" aria-hidden="true"><path d="M2 12C8 3 32 3 38 12C32 21 8 21 2 12Z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="20" cy="12" r="6" fill="#ff5a4e"/><circle cx="20" cy="12" r="2.6" fill="#0e1013"/></svg>
+    <div><h1 data-i18n="ui.title"></h1><p data-i18n="ui.subtitle"></p></div>
+  </div>
+  <div class="tools">
+    <div class="seg" id="speed" role="group">
+      <button data-v="0.7" data-i18n="ui.slow"></button><button data-v="1" data-i18n="ui.normal"></button><button data-v="1.4" data-i18n="ui.fast"></button>
+    </div>
+    <button class="tg" id="tVoice" data-i18n="ui.voice"></button>
+    <button class="tg" id="tXray" data-i18n="ui.xray" data-i18n-title="ui.xrayHint"></button>
+    <button class="tg" id="tHints" data-i18n="ui.hints" data-i18n-title="ui.hintsHint"></button>
+    <button class="tg" id="tRays" data-i18n="ui.rays"></button>
+    <button class="tg" id="tFocus" data-i18n="ui.focus" data-i18n-title="ui.focusHint"></button>
+    <button class="tg" id="tScreen" data-i18n="ui.screen" data-i18n-title="ui.screenHint"></button>
+    <a class="tg lnk" href="./iris.html" data-i18n="ui.irisLink"></a>
+    <div class="seg" id="lang" role="group" aria-label="Language"></div>
+  </div>
+</header>
+
+<main class="app">
+  <aside class="side" id="side"></aside>
+
+  <section class="stage" id="stage">
+    <canvas id="faceCv"></canvas>
+    <div class="scrim t"></div><div class="scrim b"></div>
+    <div class="hud-top">
+      <div>
+        <p class="grp" id="exGroup"></p>
+        <h2 id="exName"></h2>
+        <p id="exText"></p>
+      </div>
+      <div class="step" id="step"></div>
+    </div>
+    <div class="mid" id="mid" aria-live="polite"></div>
+    <div class="camviews" id="camViews">
+      <button data-cam="front" data-i18n="ui.camFront"></button>
+      <button data-cam="oblique" data-i18n="ui.camOblique"></button>
+      <button data-cam="side" data-i18n="ui.camSide"></button>
+      <button data-cam="eyes" data-i18n="ui.camEyes"></button>
+    </div>
+    <div class="hud-bot">
+      <p class="working" id="working"></p>
+      <div class="seek" id="seek" role="slider" tabindex="0" data-i18n-aria="ui.seek"><div class="bar"><i id="barFill"></i></div><span class="knob" id="knob"></span></div>
+      <div class="ctrls">
+        <button class="ic" id="bPrev" data-i18n-aria="ui.prev"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5 9 12l10 7z"/></svg></button>
+        <button class="ic big" id="bPlay"><svg viewBox="0 0 24 24" id="playIco"></svg></button>
+        <button class="ic" id="bNext" data-i18n-aria="ui.next"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z"/></svg></button>
+        <button class="ic" id="bStop" data-i18n-aria="ui.stop"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg></button>
+        <span class="time" id="time"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="anat" id="anat">
+    <div class="av" id="av">
+      <canvas id="anatCv"></canvas>
+      <div class="labels" id="labels"></div>
+      <div class="avtop"><h3 id="anatTitle"></h3><span id="anatHint"></span>
+        <div class="seg sm" id="anatSide" role="group"><button data-side="R" data-i18n="ui.sideR"></button><button data-side="L" data-i18n="ui.sideL"></button></div>
+      </div>
+      <button class="ic sm expand" id="bExpand" data-i18n-aria="ui.expand"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke-width="2"/></svg></button>
+      <div class="views" id="views">
+        <button data-view="oblique" data-i18n="ui.viewOblique"></button>
+        <button data-view="front" data-i18n="ui.viewFront"></button>
+        <button data-view="side" data-i18n="ui.viewSide"></button>
+        <button data-view="top" data-i18n="ui.viewTop"></button>
+      </div>
+      <div class="avbot">
+        <label><span data-i18n="ui.sclera"></span> <input type="range" id="opac" min="0.05" max="1" step="0.05"></label>
+        <button class="tg sm" id="tLabels" data-i18n="ui.labels"></button>
+      </div>
+    </div>
+    <div class="legend"><span class="up" data-i18n="ui.legendUp"></span><span class="nt" data-i18n="ui.legendTone"></span><span class="dn" data-i18n="ui.legendDn"></span></div>
+    <div class="bars" id="bars"></div>
+    <div class="card" id="card"></div>
+  </section>
+</main>
+
+<footer class="note" data-i18n="ui.note"></footer>
+
+<!-- full-screen mode: only the moving dot over the whole screen, so the eyes travel their full range -->
+<div class="fs" id="fs" hidden>
+  <div class="fs-top"><span id="fsName"></span><span id="fsTime"></span></div>
+  <div class="fs-mid" id="fsMid"></div>
+  <div class="fs-dot" id="fsDot"></div>
+  <p class="fs-text" id="fsText"></p>
+  <button class="fs-x" id="fsExit" data-i18n="ui.screenExit"></button>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

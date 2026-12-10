@@ -1,0 +1,27 @@
+/* Dark "anatomy theatre": the eyes are lit, everything else is in shadow.
+   Red — muscle contraction, blue — stretch. */
+:root {
+  color-scheme: dark;
+  --bg: #0e1013;
+  --panel: #14171b;
+  --panel2: #1a1e23;
+  --line: #262b32;
+  --ink: #f1ebe3;
+  --ink2: #d6d0c8;
+  --mute: #9aa0a8;
+  --red: #ff5a4e;
+  --blue: #5d97ff;
+  --tone: #b0574d;
+  --font: "Golos Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.5 var(--font);
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+h1, h2, h3, h4 { margin: 0; font-weight: 600; line-height: 1.1; }
+[hidden] { display: none !important; }

@@ -1,0 +1,19 @@
+{
+  "name": "eye-gym-3d",
+  "version": "2.0.0",
+  "description": "3D eye exercise trainer with the anatomy of the extraocular muscles",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "gifenc": "^1.0.3",
+    "vite": "^6.0.0"
+  }
+}

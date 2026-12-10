@@ -1,0 +1,23 @@
+# dependencies and build output
+node_modules/
+dist/
+
+# local dev tools, test builds, check screenshots, headless Chrome profile
+.dev/
+
+# IDE and local assistant settings
+.idea/
+.vscode/
+.claude/settings.local.json
+
+# environment files
+.env
+.env.*
+
+# logs
+*.log
+npm-debug.log*
+
+# OS files
+Thumbs.db
+.DS_Store
