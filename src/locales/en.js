@@ -9,6 +9,7 @@
     voice: 'Voice', xray: 'See-through skin', xrayHint: 'On — the face skin is translucent, showing the eyes, orbits and muscles beneath. Off — the normal face', hints: 'Hints', hintsHint: 'Bottom line: which muscles are working now', rays: 'Gaze lines',
     anatTitleR: 'Right eye in the orbit', anatTitleL: 'Left eye in the orbit', sideR: 'Right', sideL: 'Left', seek: 'Seek', focus: 'Focus mode', focusHint: 'Key F',
     screen: 'Full screen', screenHint: 'Only the dot, over the whole screen — the eyes travel their full range. Space — pause, Esc — exit', screenExit: 'Exit (Esc)', irisLink: 'Pupil: near / far',
+    oled: 'OLED', oledHint: 'Pure black background (#000): on an OLED screen those pixels switch off completely',
     programs: 'Routines',
     freeGroup: 'Free mode',
     freeTitle: 'The eyes follow your cursor',

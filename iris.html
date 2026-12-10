@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtm.js?id=%VITE_GTM_ID%"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <title>Pupil and lens: near and far</title>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,7 +27,11 @@
 @keyframes boot-creep{to{width:28%}}
 @keyframes boot-pulse{50%{opacity:.55}}
 @media (prefers-reduced-motion:reduce){.boot svg{animation:none}}
+.oled .boot{background:#000}
+.oled .boot circle+circle,.oled .brand circle+circle{fill:#000}
 </style>
+<!-- OLED mode (src/ui/oled.js): set before the first paint so the page never flashes charcoal -->
+<script>try{if(localStorage.getItem('eyegym.oled')==='true')document.documentElement.classList.add('oled')}catch(e){}</script>
 </head>
 <body class="iris-page">
 <div class="boot" id="boot" role="progressbar">
@@ -35,6 +45,7 @@
     <div><h1 data-i18n="iris.title"></h1><p data-i18n="iris.subtitle"></p></div>
   </div>
   <div class="tools">
+    <button class="tg" id="tOled" data-i18n="ui.oled" data-i18n-title="ui.oledHint"></button>
     <a class="tg lnk" href="./index.html" data-i18n="iris.back"></a>
     <div class="seg" id="lang" role="group" aria-label="Language"></div>
   </div>

@@ -76,6 +76,7 @@ docs/media/              README GIFs
 | `src/iris/panels.js`, `canvas.js`, `model.js` | Convergence and history panels, canvas helpers, distance / pupil model |
 | `src/ui/fullscreen.js` | Full-screen dot mode |
 | `src/ui/boot.js` | Loading screen; its markup and styles are inline in both pages (`#boot`) so it shows before the scripts |
+| `src/ui/oled.js` | OLED mode (pure black theme): toggle, `html.oled` class, 3D backgrounds; an inline head script in both pages sets the class before the first paint |
 | `src/ui/dom.js` | `setText` / `setHtml` (write only on change) and `onScreen` (visibility) |
 
 ## Rules

@@ -18,6 +18,7 @@ export const cfg = {
   hints: store.get('hints', false),   // the bottom line with the working muscles is off by default
   anatSide: store.get('anatSide', 'R'),
   opacity: store.get('scleraOpacity', 0.85),   // new key: the old default (0.35) hid the globe's contour
+  oled: store.get('oled', false),   // pure black background; the pages' inline head script reads the same key
   lang: store.get('lang', 'en')
 };
 

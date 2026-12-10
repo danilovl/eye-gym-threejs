@@ -25,6 +25,7 @@ export class FaceScene {
     this.r = makeRenderer(canvas);
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color(BG);
+    this.setOled = on => this.scene.background.set(on ? '#000000' : BG);
     addEnvironment(this.r, this.scene, 0.32);
     addLights(this.scene);
     this.cam = new THREE.PerspectiveCamera(30, 1, 0.1, 500);

@@ -19,6 +19,7 @@ export class AnatomyScene {
     this.r = makeRenderer(canvas);
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color('#0b0d10');
+    this.setOled = on => this.scene.background.set(on ? '#000000' : '#0b0d10');
     addEnvironment(this.r, this.scene, 0.6);
     addLights(this.scene);
     this.cam = new THREE.PerspectiveCamera(30, 1, 0.1, 100);

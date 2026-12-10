@@ -17,6 +17,7 @@ import { MidText, workingText, setPlayIcon, fmt } from './ui/hud.js';
 import { FullscreenDot } from './ui/fullscreen.js';
 import { setText, onScreen } from './ui/dom.js';
 import { boot } from './ui/boot.js';
+import { bindOled, onOled } from './ui/oled.js';
 
 boot.code();
 
@@ -222,6 +223,8 @@ face?.ready.then(async () => {
   try { await face.r.compileAsync(face.scene, face.cam); } catch { /* compiled on the first render instead */ }
   requestAnimationFrame(() => requestAnimationFrame(() => boot.done()));
 });
+onOled(on => { face?.setOled(on); anat?.setOled(on); });
+bindOled($('#tOled'));
 renderAllText();
 setAnatSide(cfg.anatSide);
 

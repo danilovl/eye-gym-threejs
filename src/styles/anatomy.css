@@ -1,14 +1,14 @@
-.av { position: relative; height: 400px; flex: none; background: #0b0d10; }
+.av { position: relative; height: 400px; flex: none; background: var(--view); }
 .av canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .avtop { position: absolute; top: 10px; left: 14px; right: 60px; pointer-events: none; }
 .avtop h3 { font-size: 16px; }
 .avtop span { font-size: 12px; color: var(--mute); }
-.avtop .seg { pointer-events: auto; display: inline-flex; margin-top: 8px; background: #14171bcc; }
+.avtop .seg { pointer-events: auto; display: inline-flex; margin-top: 8px; background: var(--glass); }
 .seg.sm button { min-height: 30px; padding: 0 10px; font-size: 13px; }
 .expand { position: absolute; top: 10px; right: 10px; width: 38px; height: 38px; }
 .expand svg { fill: none; }
 .views { position: absolute; top: 100px; left: 12px; display: flex; flex-direction: column; gap: 4px; }
-.views button { background: #14171bcc; border: 1px solid var(--line); border-radius: 8px; font-size: 12px; padding: 5px 8px; color: var(--mute); }
+.views button { background: var(--glass); border: 1px solid var(--line); border-radius: 8px; font-size: 12px; padding: 5px 8px; color: var(--mute); }
 .views button:hover { color: var(--ink); }
 .avbot { position: absolute; left: 12px; right: 12px; bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px; color: var(--mute); }
 .avbot label { display: flex; align-items: center; gap: 8px; }
@@ -19,8 +19,8 @@ body.anat-big .av { position: fixed; inset: 0; z-index: 40; height: auto; }
 body.anat-big .avtop h3 { font-size: 22px; }
 
 .labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.lb { position: absolute; left: 0; top: 0; font-size: 11px; line-height: 1.2; white-space: nowrap; padding: 2px 6px; border-radius: 6px; background: #0b0d10c0; color: var(--ink); border: 1px solid #ffffff1a; pointer-events: auto; cursor: pointer; }
-.lb.st { color: #cbbf9f; border-color: transparent; background: #0b0d1080; pointer-events: none; }
+.lb { position: absolute; left: 0; top: 0; font-size: 11px; line-height: 1.2; white-space: nowrap; padding: 2px 6px; border-radius: 6px; background: var(--lbl); color: var(--ink); border: 1px solid #ffffff1a; pointer-events: auto; cursor: pointer; }
+.lb.st { color: #cbbf9f; border-color: transparent; background: var(--lbl2); pointer-events: none; }
 .lb.sel { border-color: var(--red); color: #fff; }
 body.anat-big .lb { font-size: 13px; }
 

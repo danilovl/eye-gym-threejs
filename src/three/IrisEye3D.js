@@ -23,6 +23,7 @@ export class IrisEye3D {
     this.r = makeRenderer(canvas);
     this.r.localClippingEnabled = true;
     this.r.setClearColor('#14171b');   // the panel colour
+    this.setOled = on => { this.r.setClearColor(on ? '#000000' : '#14171b'); this.dirty = true; };
     this.r.toneMappingExposure = 0.82;
     this.scene = new THREE.Scene();
     addEnvironment(this.r, this.scene, 0.75);

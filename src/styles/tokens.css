@@ -13,6 +13,17 @@
   --blue: #5d97ff;
   --tone: #b0574d;
   --font: "Golos Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --view: #0b0d10;            /* anatomy view */
+  --glass: #14171bcc;         /* buttons over a 3D view */
+  --lbl: #0b0d10c0; --lbl2: #0b0d1080;   /* anatomy labels */
+  --scrim: #0e1013f0; --scrim0: #0e101300;
+}
+/* OLED mode (src/ui/oled.js): true black, so the pixels switch off; only thin lines separate the panels */
+:root.oled {
+  --bg: #000; --panel: #000; --panel2: #0c0c0c; --line: #1f1f1f;
+  --view: #000; --glass: #000c; --lbl: #000c; --lbl2: #0008;
+  --scrim: #000f; --scrim0: #0000;
+  scrollbar-color: #2a2a2a #000;
 }
 
 * { box-sizing: border-box; min-width: 0; }

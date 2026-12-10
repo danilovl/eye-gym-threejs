@@ -9,6 +9,7 @@ import { toDist, toU, demandOf, pupilOf, fmtDist } from './iris/model.js';
 import { drawSide, track } from './iris/sideView.js';
 import { drawConv, drawGraph } from './iris/panels.js';
 import { boot } from './ui/boot.js';
+import { bindOled, onOled } from './ui/oled.js';
 
 boot.code();
 
@@ -34,6 +35,8 @@ const setText = (el, s) => { if (el.textContent !== s) el.textContent = s; };
 /* ---------------- 3D eye + its labels ---------------- */
 let eye3d = null;
 try { eye3d = new IrisEye3D(dom.cv3d); } catch (e) { console.error(e); }
+onOled(on => eye3d?.setOled(on));
+bindOled($('#tOled'));
 
 function draw3dLabels() {
   const { c, w, h } = fit(dom.cvLab);
